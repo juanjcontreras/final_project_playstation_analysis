@@ -21,7 +21,7 @@ Download them and put them in `data/raw/`.
 
 Setup
 
-1. Install [uv](https://docs.astral.sh/uv/)
+1. Install uv
 2. Run `uv sync` to install the libraries
 3. Put the 6 CSVs in `data/raw/`
 4. Run the notebooks in `notebooks/` (kernel: "Python (final_project_playstation_analysis)")
