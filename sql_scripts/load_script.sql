@@ -14,7 +14,7 @@ LINES TERMINATED BY '\r\n'
 IGNORE 1 LINES;
 
 LOAD DATA LOCAL INFILE 'C:/Users/juanj/Desktop/IronHack/Data_Analysis/Week_9/final_project_playstation_analysis/data/clean/achievements_clean.csv'
-INTO TABLE achievement
+INTO TABLE achievements
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'
 ESCAPED BY ''
