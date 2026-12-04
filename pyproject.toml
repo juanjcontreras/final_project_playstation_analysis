@@ -1,10 +1,11 @@
 [project]
 name = "final-project-playstation-analysis"
 version = "0.1.0"
-description = "Add your description here"
+description = "PlayStation data analysis: what makes games bought and played, and lessons for GTA 6 post-launch"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     "ipykernel>=7.4.0",
     "jupyter>=1.1.1",
+    "pandas>=3.1.2",
 ]

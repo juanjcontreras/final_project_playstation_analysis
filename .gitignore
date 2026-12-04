@@ -5,3 +5,5 @@ __pycache__/
 .env
 .env.*
 .DS_Store
+data/raw/*.csv
+data/clean/*.csv
