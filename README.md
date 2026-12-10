@@ -111,6 +111,6 @@ Limitations
 How to reproduce the results:
 
 1. To get the clean the data run the cleaning notebooks, they write the clean CSVs to data/clean/.
-2. The database: in MySQL Workbench run database_creation.sql from sql_cripts, then load_script.sql from the same folder to load the clean CSVs.
+2. The database: in MySQL Workbench run database_creation.sql from sql_scripts, then load_script.sql from the same folder to load the clean CSVs.
 3. Run the SQL queries from group1_queries.sql to group6_queries.sql.
 4. Run the hypothesis tests.
