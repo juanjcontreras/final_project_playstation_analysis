@@ -1,41 +1,56 @@
 PlayStation Analysis: What Makes a Game Bought AND Played?
 
-Ironhack Data Analytics final project.
+Ironhack Data Analytics final project (Track B: MySQL + SQL + Python + dashboard).
 
-Business question: what makes a PlayStation game both bought and played,
+Dashboard (Tableau Public): https://public.tableau.com/app/profile/juan.contreras3749/viz/gtavivisualization/Dashboard1
+
+Business problem
+
+What makes a PlayStation game both bought and played,
 and what can Rockstar learn for GTA 6's post-launch period?
 
-Objectives:
+GTA 6 came out on 19 November 2026. Selling it is not the hard part. The real question is how to keep people playing for years, the way GTA V did.
 
-- Check whether players keep playing after they buy (engagement and retention).
-- Check whether price and the number of languages affect ownership.
-- Find what genres and publisher have the most owners.
+Objectives
+
+- Find what genres, platforms and games have the most owners.
+- Check whether players actually play the games they buy (bought vs played).
+- Check whether players keep playing after they buy (engagement and retention), with GTA V as the main case.
+- Check whether price and markets (countries) affect ownership.
+- Test two ideas with a paired t-test: does new content (GTA IV story DLC) bring players back, and do sales (GTA V discounts) bring new players?
 
 Data
+
 Kaggle dataset "Gaming Profiles 2025" (PlayStation folder only): [https://www.kaggle.com/datasets/artyomkruglov/gaming-profiles-2025-steam-playstation-xbox/data]
 Files: games, players, purchased_games, achievements, history, prices.
 
-The CSVs are too big for GitHub (history.csv is ~800 MB), so they are not in the repo.
+The CSVs are too big for GitHub, so they are not in the repo.
 
 Download them and put them in `data/raw/`.
 
-Setup
+Extra data: GTA V Steam price history (2015–2024) from the IsThereAnyDeal API.
 
-1. Install uv
-2. Run `uv sync` to install the libraries
-3. Put the 6 CSVs in `data/raw/`
-4. Run the notebooks in `notebooks/` (kernel: "Python (final_project_playstation_analysis)")
+
 
 Project structure
 
+```
 data/raw/       original CSVs (not in Git)
 data/clean/     cleaned CSVs (not in Git)
-notebooks/      one cleaning notebook per dataset
-sql_scripts/    MySQL scripts (coming next)
-figures/        charts
+notebooks/      one cleaning notebook per dataset + hypothesis test notebooks
+sql_scripts/    MySQL scripts: database creation, data load, analysis queries (groups 1-6)
+figures/        charts and the ERD (database diagram)
 slides/         presentation
+```
 
- Data cleaning
+Installation instructions
+
+1. Install uv
+2. Run `uv sync` to install the libraries
+3. Install MySQL 8 and MySQL Workbench
+4. Put the 6 CSVs in `data/raw/`
+
+Data cleaning
 
 | dataset | main actions | clean files |
 |---|---|---|
@@ -46,10 +61,56 @@ slides/         presentation
 | prices | kept the latest price per game | prices_clean.csv (30,721 rows) |
 | players | checks only, already clean | players_clean.csv |
 
- Limitations
+Analysis
+
+"Played" means the player earned at least one trophy. Trophy history covers a sample of 5,000 players (2008–2024).
+
+| group | question | main result |
+|---|---|---|
+| 1. Popularity | What do people own? | GTA V (PS4) is the #1 most-owned game (30,721 owners; 57,012 across PS3/PS4/PS5). |
+| 2. Bought vs played | Do people play what they buy? | 87.1% of owned games are played. Free games and battle royale are played least. GTA V: 97%. |
+| 3. Retention | Who is still playing after 90 days? | Average game 23.4%. GTA V 78.4% (#1); story only 61.6%, GTA Online adds the rest. |
+| 4. Price & markets | Do price and country matter? | $60–69 games have ~14× more owners per game than $0–9 games. Latin America loves GTA V, Japan doesn't. |
+| 5. GTA IV DLC | Did the 2010 story DLC bring players back? | Monthly active players went 58 → 198. 45% of DLC-window players were returners. |
+| 6. GTA V sales | Do Steam sales bring new PlayStation players? | 702 new players during sales vs 560 before. |
+
+Hypothesis tests (paired t-test, `scipy.stats.ttest_rel`, alpha = 0.05)
+
+Test 1: GTA IV story DLC
+- H0: trophies per player are the same in the 62 days before and after the DLC (13 April 2010).
+- 577 players who owned GTA IV before the before-window: 0.74 → 2.10 trophies per player.
+- t = 6.67, p ≈ 6e-11 → reject H0. Same result with 30, 90 and 180 day windows.
+- 64% of after-window trophies were DLC trophies, so the DLC is the most likely cause.
+
+Test 2: GTA V sales
+- H0: new players are the same before and during a sale.
+- All 98 sales: t = 2.11, p = 0.038 → reject H0.
+- Without December (83 sales): t = 0.19, p = 0.85 → we found no evidence that sales bring new players.
+- The effect comes from Christmas (December sales: 132 → 267), not from the discount.
+
+Conclusions and recommendations for GTA 6
+
+1. Plan the updates, not just the launch. GTA V's story faded after 3–4 months; GTA Online updates brought players back for years.
+2. Release story expansions. GTA IV's DLC brought lapsed players back (proven with the t-test). GTA V never got one.
+3. Don't rely on discounts. Sales didn't bring new players once Christmas was removed. Content beats price.
+4. Full price is not a barrier for a must-have game, and Latin America is a strong market.
+
+Limitations
+
 - Only 5,000 players have trophy history and 46,582 have purchase data.
+- Trophies are a stand-in for playing: a game played without earning a trophy counts as unplayed.
 - About 20–26% of ids point to games missing from games.csv (kept).
 - 54% of games have no language info.
-- Prices cover only 22–25 Feb 2025 (no price history); usd is missing for ~22% of games.
+- Prices cover only 22–25 Feb 2025 (no price history); usd is missing for ~22% of games. (reason steam dataset from IsThereAnyDeal was required)
 - Some release dates are re-releases (e.g. GTA V shows 2022).
+- The t-tests compare before vs after, with no control group, so they can't fully prove cause.
+- Steam sale dates only partly match PlayStation sale dates; 2021–2024 come from the GTA V Premium Edition bundle.
 
+
+
+How to reproduce the results:
+
+1. To get the clean the data run the cleaning notebooks, they write the clean CSVs to data/clean/.
+2. The database: in MySQL Workbench run database_creation.sql from sql_cripts, then load_script.sql from the same folder to load the clean CSVs.
+3. Run the SQL queries from group1_queries.sql to group6_queries.sql.
+4. Run the hypothesis tests.
