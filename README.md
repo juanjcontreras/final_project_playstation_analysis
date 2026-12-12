@@ -79,8 +79,7 @@ Hypothesis tests (paired t-test, `scipy.stats.ttest_rel`, alpha = 0.05)
 Test 1: GTA IV story DLC
 - H0: trophies per player are the same in the 62 days before and after the DLC (13 April 2010).
 - 577 players who owned GTA IV before the before-window: 0.74 → 2.10 trophies per player.
-- t = 6.67, p ≈ 6e-11 → reject H0. Same result with 30, 90 and 180 day windows.
-- 64% of after-window trophies were DLC trophies, so the DLC is the most likely cause.
+- t = 6.66, p ≈ 6e-11 → reject H0.
 
 Test 2: GTA V sales
 - H0: new players are the same before and during a sale.
