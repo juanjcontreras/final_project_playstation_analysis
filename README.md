@@ -111,6 +111,7 @@ Limitations
 How to reproduce the results:
 
 1. To get the clean the data run the cleaning notebooks, they write the clean CSVs to data/clean/.
-2. The database: in MySQL Workbench run database_creation.sql from sql_scripts, then load_script.sql from the same folder to load the clean CSVs.
-3. Run the SQL queries from group1_queries.sql to group6_queries.sql.
-4. Run the hypothesis tests.
+2. GTA V price history: get a free API key from IsThereAnyDeal (https://isthereanydeal.com/apps/my/) and save it in a .env file in the project folder as ITAD_API_KEY=your_key (the .env file is not in Git). Then run getting_gtav_history_prices.ipynb from notebooks. It writes gta_v_steam_price_changes.csv to data/clean/.
+3. The database: in MySQL Workbench run database_creation.sql from sql_scripts, then load_script.sql from the same folder to load the clean CSVs. Then run gta_v_price_changes_creation.sql and gta_v_price_changes_population.sql to add the GTA V price table. The load scripts use my own folder path (C:/Users/juanj/...), so change it to your project folder before running them. If MySQL gives error 3948, run SET GLOBAL local_infile = 1; first.
+4. Run the SQL queries from group1_queries.sql to group6_queries.sql. In group6_queries.sql, export the result of the query that lists every sale (the one ending in ORDER BY os.start_date) as gta_v_sales_new_players.csv in data/clean/. The Steam sales test reads it.
+5. Run the hypothesis tests: hypothesis_gtaiv_dlcs.ipynb and hypothesis_gtav_steam_sales.ipynb from notebooks.
